@@ -1,0 +1,20 @@
+{
+  "ranAt": "2026-12-08T19:26:56.722Z",
+  "base": "https://veribridge-tau.vercel.app",
+  "input": "FORWARDED: Drinking hot water cures COVID-19, share with everyone",
+  "http": 200,
+  "status": "review",
+  "headline": "This claim matches a published fact-check rating it false or misleading.",
+  "actions": [
+    "Have a qualified person confirm this before acting on it",
+    "Do not forward this message"
+  ],
+  "evidence": [
+    {
+      "title": "Fact-checked as false or misleading: Drinking hot water cures COVID-19",
+      "detail": "a fact-checker rated a matching claim \"False\".",
+      "verified": true,
+      "refutes": true
+    }
+  ]
+}

@@ -40,7 +40,7 @@ Lighthouse 12.6.1 on the production build, run locally ([summary](smoke-output/l
 
 ## Live latency and tokens
 
-Fresh deployment, nothing cached, 7 December 2026 ([saved output](smoke-output/live-deployment.json)). Extraction: `gemini-3.5-flash-lite`; gates: `gemini-decision-1`.
+An earlier deployment of the same code, nothing cached, 7 December 2026 ([saved output](smoke-output/live-deployment.json)). Extraction: `gemini-3.5-flash-lite`; gates: `gemini-decision-1`.
 
 | Input | Extraction | Gates | Whole request |
 |---|---|---|---|

@@ -30,7 +30,7 @@ Paths are under `src/` unless they start with `tests/` or `e2e/`.
 |---|---|
 | Traffic | People's reports only; there is no live traffic or speed feed, and no routing |
 | Weather and air | Open-Meteo estimates for one point, not official IMD or CPCB declarations |
-| News | Needs a Fact Check key; the live site has none, so claims stay unverified and are held |
+| News | Only claims that already have a published fact-check can be rated; others stay unverified and are held |
 | Voice and photos | Live checks used synthetic samples; real handwriting and noisy audio are untested |
 | Languages | Emergency rules match English; Hindi works only as far as the transcript matches them |
 | Medical history | The interaction table is a small seed; a missing pair never means safe |

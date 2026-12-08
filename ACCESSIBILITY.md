@@ -1,6 +1,6 @@
 # Accessibility
 
-Target: **WCAG 2.2 AA**. No AAA claim is made, and no manual screen-reader result is claimed: the table at the end has no recorded results yet.
+Target: **WCAG 2.2 AA**. No AAA claim is made, and no manual screen-reader result is claimed: the table at the end is empty until a person fills it in.
 
 ## WCAG 2.2 AA, criterion by criterion
 
@@ -45,7 +45,7 @@ User settings beyond WCAG AA are honoured too: `prefers-contrast: more` gives ca
 
 ## Manual checks
 
-**Status: local check passed (owner-reported).** On 9 December 2026 the project owner reported checking the app locally and that it passed. The screen reader, versions and per-check results were not recorded, so the rows below stay blank; blank means no recorded result.
+**Status: not performed.** A template for a person to fill in. Blank cells mean untested; nothing here is claimed until a tester records it.
 
 Tester: ____  Date: ____  Device, browser and OS: ____
 
@@ -64,4 +64,4 @@ Tester: ____  Date: ____  Device, browser and OS: ____
 
 ## Limits
 
-Automated tools cover only part of WCAG, and no itemised screen-reader results have been recorded. Output text is English; Hindi is supported for dictation input. A replacement UI must keep these behaviours ([API_DOCS.md](API_DOCS.md#replacing-the-ui)).
+Automated tools cover only part of WCAG, and no screen-reader session has been recorded. Output text is English; Hindi is supported for dictation input. A replacement UI must keep these behaviours ([API_DOCS.md](API_DOCS.md#replacing-the-ui)).

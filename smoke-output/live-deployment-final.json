@@ -1,13 +1,13 @@
 {
-  "ranAt": "2026-12-08T04:54:01.010Z",
-  "base": "https://veribridge-five.vercel.app",
+  "ranAt": "2026-12-08T19:26:47.191Z",
+  "base": "https://veribridge-tau.vercel.app",
   "health": 200,
   "results": [
     {
       "name": "voice note",
       "input": "samples/voice-note.wav",
       "http": 200,
-      "ms": 1347,
+      "ms": 1419,
       "status": "emergency",
       "headline": "Emergency signs detected. No known interaction found in the seed table. This is not a safety guarantee.",
       "actions": [
@@ -75,7 +75,7 @@
       "name": "traffic: accident example",
       "input": "Truck overturned on NH48 near Manesar toll, two bikers injured and bleeding, traffic stuck for 3 km",
       "http": 200,
-      "ms": 382,
+      "ms": 1011,
       "status": "emergency",
       "headline": "Emergency signs detected. A truck overturned on NH48 near Manesar toll, injuring two bikers and causing a 3 km traffic jam. A draft CAP alert is ready for review.",
       "actions": [
@@ -86,7 +86,17 @@
       ],
       "evidence": [
         {
-          "title": "Fact check not configured",
+          "title": "No published fact-check found for: Truck overturned on NH48 near Manesar toll",
+          "kind": "fact-check",
+          "verified": false
+        },
+        {
+          "title": "No published fact-check found for: Two bikers injured and bleeding",
+          "kind": "fact-check",
+          "verified": false
+        },
+        {
+          "title": "No published fact-check found for: Traffic stuck for 3 km",
           "kind": "fact-check",
           "verified": false
         }
@@ -132,7 +142,17 @@
         {
           "stage": "verify",
           "ok": false,
-          "detail": "Fact check not configured: Google Fact Check Tools"
+          "detail": "No published fact-check found for: Truck overturned on NH48 near Manesar toll: Google Fact Check Tools (text search)"
+        },
+        {
+          "stage": "verify",
+          "ok": false,
+          "detail": "No published fact-check found for: Two bikers injured and bleeding: Google Fact Check Tools (text search)"
+        },
+        {
+          "stage": "verify",
+          "ok": false,
+          "detail": "No published fact-check found for: Traffic stuck for 3 km: Google Fact Check Tools (text search)"
         },
         {
           "stage": "plan",
@@ -148,16 +168,26 @@
       "name": "weather: flood example",
       "input": "Heavy rain since morning in Velachery, water entering ground floor homes, road under 2 feet of water",
       "http": 200,
-      "ms": 2515,
+      "ms": 4746,
       "status": "act",
-      "headline": "Heavy rain has caused flooding in Velachery, with water entering ground floor homes and roads under two feet of water. A draft CAP alert is ready for review.",
+      "headline": "Heavy rain has caused flooding in Velachery, with water entering ground floor homes and roads under 2 feet of water. A draft CAP alert is ready for review.",
       "actions": [
         "Do not walk or drive through flood water",
         "Pass the prepared CAP alert to your district disaster management authority"
       ],
       "evidence": [
         {
-          "title": "Fact check not configured",
+          "title": "No published fact-check found for: Heavy rain since morning in Velachery",
+          "kind": "fact-check",
+          "verified": false
+        },
+        {
+          "title": "No published fact-check found for: Water entering ground floor homes",
+          "kind": "fact-check",
+          "verified": false
+        },
+        {
+          "title": "No published fact-check found for: Road under 2 feet of water",
           "kind": "fact-check",
           "verified": false
         },
@@ -208,7 +238,17 @@
         {
           "stage": "verify",
           "ok": false,
-          "detail": "Fact check not configured: Google Fact Check Tools"
+          "detail": "No published fact-check found for: Heavy rain since morning in Velachery: Google Fact Check Tools (text search)"
+        },
+        {
+          "stage": "verify",
+          "ok": false,
+          "detail": "No published fact-check found for: Water entering ground floor homes: Google Fact Check Tools (text search)"
+        },
+        {
+          "stage": "verify",
+          "ok": false,
+          "detail": "No published fact-check found for: Road under 2 feet of water: Google Fact Check Tools (text search)"
         },
         {
           "stage": "verify",
@@ -229,7 +269,7 @@
       "name": "news: viral forward example",
       "input": "FORWARDED MANY TIMES: Dam gates will open tonight at 2am!! Whole Sector 9 will flood, evacuate NOW, share with everyone",
       "http": 200,
-      "ms": 352,
+      "ms": 25446,
       "status": "review",
       "headline": "This is an unverified claim. Hold it until confirmed.",
       "actions": [
@@ -238,7 +278,12 @@
       ],
       "evidence": [
         {
-          "title": "Fact check not configured",
+          "title": "No published fact-check found for: Dam gates will open tonight at 2am",
+          "kind": "fact-check",
+          "verified": false
+        },
+        {
+          "title": "No published fact-check found for: Whole Sector 9 will flood",
           "kind": "fact-check",
           "verified": false
         }
@@ -294,7 +339,12 @@
         {
           "stage": "verify",
           "ok": false,
-          "detail": "Fact check not configured: Google Fact Check Tools"
+          "detail": "No published fact-check found for: Dam gates will open tonight at 2am: Google Fact Check Tools (text search)"
+        },
+        {
+          "stage": "verify",
+          "ok": false,
+          "detail": "No published fact-check found for: Whole Sector 9 will flood: Google Fact Check Tools (text search)"
         },
         {
           "stage": "plan",
@@ -308,7 +358,7 @@
       "name": "photo",
       "input": "samples/prescription.png",
       "http": 200,
-      "ms": 617,
+      "ms": 635,
       "status": "act",
       "headline": "1 medicine interaction(s) need a professional check.",
       "actions": [
@@ -387,7 +437,7 @@
       "name": "messy medical history example",
       "input": "papa 68, BP+sugar. tabs: Ecosprin 75 daily, Brufen 400 for knee since last week, Glycomet 500 twice. allergic penicillin. breathless on morning walk, lives near Anand Vihar",
       "http": 200,
-      "ms": 720,
+      "ms": 33312,
       "status": "review",
       "headline": "1 medicine interaction(s) need a professional check.",
       "actions": [
@@ -402,7 +452,7 @@
           "verified": true
         },
         {
-          "title": "Air quality index 135 (Moderate)",
+          "title": "Air quality index 105 (Moderate)",
           "kind": "air-quality",
           "verified": true
         }
@@ -458,7 +508,7 @@
         {
           "stage": "verify",
           "ok": true,
-          "detail": "Air quality index 135 (Moderate): Open-Meteo (CAMS) with CPCB breakpoints"
+          "detail": "Air quality index 105 (Moderate): Open-Meteo (CAMS) with CPCB breakpoints"
         },
         {
           "stage": "plan",
