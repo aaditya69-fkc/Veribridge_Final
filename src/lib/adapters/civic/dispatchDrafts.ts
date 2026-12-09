@@ -21,6 +21,7 @@ const CAP_CATEGORY: Record<IncidentKind, string> = {
 }
 const CAP_SEVERITY = { high: 'Severe', medium: 'Moderate', low: 'Minor' } as const
 
+/** Escapes the five XML special characters so report text cannot break the CAP document. */
 export function escapeXml(value: string): string {
   return value
     .replace(/&/g, '&amp;')

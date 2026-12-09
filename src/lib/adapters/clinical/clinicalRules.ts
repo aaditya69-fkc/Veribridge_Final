@@ -78,6 +78,7 @@ function actionsFor(matched: readonly EmergencyRule[]): Action[] {
   return [call112, ...(matched.some((rule) => rule.mentalHealth) ? [teleManas] : [])]
 }
 
+/** Deterministic emergency rules for medical text; runs before any AI. */
 export function clinicalFloor(text: string): FloorResult {
   const matched = EMERGENCY_RULES.filter((rule) => rule.pattern.test(text))
   if (matched.length === 0) return { emergency: false, reasons: [], actions: [] }

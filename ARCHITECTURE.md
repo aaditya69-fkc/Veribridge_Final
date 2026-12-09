@@ -9,7 +9,7 @@ Requests flow one way: route → service → pipeline → adapter → provider. 
 | Route | `src/app/api/**/route.ts` | Parse and validate input, call one service function, shape the response |
 | HTTP wrapper | `src/lib/http/secureRoute.ts`, `rateLimit.ts`, `contentSecurityPolicy.ts`; `src/proxy.ts` | Rate limit, content-type check, body size cap, JSON parse, generic 500, request id, `no-store`; `validationError` builds every 400; a per-request CSP nonce for pages |
 | Service | `src/lib/core/bridgeService.ts` | Wires the live providers into one shared `Pipeline` (`analyze`); checks handoff packets (`verifyHandoff`) |
-| Pipeline | `src/lib/core/analysisPipeline.ts`, `parallelModelCalls.ts`, `emergencyFloor.ts`, `hashChainedLedger.ts`, `circuitBreaker.ts` | Pure stages from intake to plan; parallel cached model calls; floor merge and safety net; circuit breaker; hash-chained ledger |
+| Pipeline | `src/lib/core/analysisPipeline.ts`, `pipelineStages.ts`, `parallelModelCalls.ts`, `emergencyFloor.ts`, `hashChainedLedger.ts`, `circuitBreaker.ts` | Pure stages from intake to plan; parallel cached model calls; floor merge and safety net; circuit breaker; hash-chained ledger |
 | Contract and shared code | `src/lib/core/adapterContract.ts`, `bridgeSchemas.ts`, `mediaValidation.ts`, `unverifiedEvidence.ts`, `signedPacket.ts` | Adapter contract, shared Zod schemas and inferred types, attachment type detection, signed handoff packets |
 | Adapters | `src/lib/adapters/{clinical,civic}/` | All domain knowledge: extraction schema, emergency rules and gates, verification, plan |
 | Data | `src/lib/data/` | Reference tables kept apart from logic: CPCB air-quality bands, file signatures, the drug-interaction seed table, civic safety advice |

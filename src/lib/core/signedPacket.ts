@@ -46,10 +46,12 @@ export function signingKeys(): SigningKeys {
   return cachedKeys
 }
 
+/** The packet verification key as base64 SPKI DER, safe to publish. */
 export function publicKeyB64(key: KeyObject = signingKeys().publicKey): string {
   return key.export({ format: 'der', type: 'spki' }).toString('base64')
 }
 
+/** A short fingerprint of the public key, written into each packet. */
 export function keyId(key: KeyObject = signingKeys().publicKey): string {
   return createHash('sha256').update(publicKeyB64(key)).digest('hex').slice(0, ID_HEX_CHARS.PACKET_KEY)
 }

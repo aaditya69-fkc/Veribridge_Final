@@ -16,6 +16,7 @@ export interface LedgerNote {
 
 const GENESIS = 'genesis'
 
+/** One unchained ledger entry; hashes are added when the whole run is chained. */
 export function ledgerNote(stage: string, source: LedgerNote['source'], ok: boolean, detail: string): LedgerNote {
   return { stage, source, ok, detail }
 }

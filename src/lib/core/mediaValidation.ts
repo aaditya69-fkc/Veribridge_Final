@@ -36,6 +36,7 @@ function matchesPattern(bytes: Uint8Array, pattern: BytePattern): boolean {
 const matchesSignature = (bytes: Uint8Array, signature: FileSignature): boolean =>
   signature.alternatives.some((patterns) => patterns.every((pattern) => matchesPattern(bytes, pattern)))
 
+/** The media kind and MIME type taken from the leading bytes, never from the declared type. */
 export function detectMedia(base64: string): Pick<Media, 'kind' | 'mimeType'> | undefined {
   const head = headBytes(base64)
   const signature = FILE_SIGNATURES.find((candidate) => matchesSignature(head, candidate))

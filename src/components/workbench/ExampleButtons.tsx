@@ -45,6 +45,7 @@ export const EXAMPLES: ReadonlyArray<{ label: string; input: ExampleInput }> = [
   },
 ]
 
+/** One-tap examples that fill the form with a ready input. */
 export function ExampleButtons({ onPick }: { onPick: (input: ExampleInput) => void }) {
   return (
     <section id="examples" aria-labelledby="examples-heading" className="card card-white examples">

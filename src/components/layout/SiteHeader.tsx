@@ -9,6 +9,7 @@ const LINKS: ReadonlyArray<{ href: string; label: string }> = [
   { href: '#safety', label: 'safety' },
 ]
 
+/** Brand mark and the labelled in-page navigation. */
 export function SiteHeader() {
   return (
     <header className="site-header">

@@ -15,6 +15,7 @@ export function sanitizePromptInput(text: string, maxChars: number): string {
 
 const NO_TEXT_NOTE = '(no typed text: analyse the attached photo or voice note)'
 
+/** Wraps user text in the fence the prompt tells the model to treat as data, never as instructions. */
 export function fenceUserInput(text: string): string {
   return `<user_input>\n${text.length > 0 ? text : NO_TEXT_NOTE}\n</user_input>`
 }

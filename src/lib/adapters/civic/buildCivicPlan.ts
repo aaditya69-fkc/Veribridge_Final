@@ -8,6 +8,7 @@ import type { CivicExtract } from './civicExtractSchema'
 import { buildCapXml, buildOpen311 } from './dispatchDrafts'
 import { hasFalseVerdict } from './factCheckLookup'
 
+/** The fixed safety advice for one incident kind, marked verified because it is reviewed text, not model output. */
 export function adviceFor(kind: CivicExtract['incidentKind']): Action[] {
   const advice = CIVIC_ADVICE[kind]
   return advice ? [{ id: `advice-${kind}`, verified: true, evidenceIds: [], ...advice }] : []

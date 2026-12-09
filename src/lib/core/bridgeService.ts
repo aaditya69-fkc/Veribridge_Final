@@ -22,6 +22,7 @@ const liveProviders: Providers = {
 /** One pipeline per server instance so its content-hash caches are shared across requests. */
 const sharedPipeline = new Pipeline(liveProviders)
 
+/** The service the analyze route calls: picks the adapter and runs the shared pipeline. */
 export function analyze(request: AnalyzeRequest, pipeline: Pipeline = sharedPipeline): Promise<Plan> {
   return pipeline.run(getAdapter(request.adapter), request)
 }

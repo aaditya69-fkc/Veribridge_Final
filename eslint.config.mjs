@@ -78,6 +78,11 @@ export default tseslint.config(
       'no-self-compare': 'error',
       'no-unsafe-finally': 'error',
       'no-console': 'error',
+      // A scrollable <pre> must take keyboard focus so its content can be scrolled (axe scrollable-region-focusable).
+      'jsx-a11y/no-noninteractive-tabindex': [
+        'error',
+        { tags: ['pre'], roles: ['tabpanel'], allowExpressionValues: true },
+      ],
       'no-duplicate-imports': 'error',
       'simple-import-sort/imports': 'error',
       'simple-import-sort/exports': 'error',
@@ -152,6 +157,11 @@ export default tseslint.config(
     // The data module is where the numbers live: every table there is named, typed and sourced.
     files: ['src/lib/data/**'],
     rules: { 'no-magic-numbers': 'off' },
+  },
+  {
+    // HL7 defines its code-system identifiers with http://. They are names written into the FHIR bundle, never fetched.
+    files: ['src/lib/data/fhirCodeSystems.ts'],
+    rules: { 'sonarjs/no-clear-text-protocols': 'off' },
   },
   {
     // Unit-test fixtures state literal inputs and expected values on purpose.

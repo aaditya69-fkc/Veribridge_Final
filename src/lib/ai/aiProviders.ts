@@ -7,6 +7,7 @@ import type { Media } from '@/lib/core/mediaValidation'
 
 /** Provider seams. Production uses Gemini; tests inject deterministic fakes. */
 
+/** Thrown when no model can answer; the pipeline turns it into degraded mode. */
 export class AiUnavailableError extends Error {}
 
 export interface ExtractionRequest {

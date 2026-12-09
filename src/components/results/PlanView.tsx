@@ -69,6 +69,7 @@ function Ledger({ plan }: { plan: Plan }) {
   )
 }
 
+/** One plan: status, headline, ranked actions, evidence, released drafts and ledger. Focus moves to its heading. */
 export function PlanView({ plan }: { plan: Plan }) {
   const heading = useRef<HTMLHeadingElement>(null)
   // Move keyboard and screen-reader focus to the new result so it is announced and reachable without hunting.

@@ -5,6 +5,7 @@ import { useId } from 'react'
 import type { AnalysisFormState } from '@/hooks/useAnalysisForm'
 import { LIMITS } from '@/lib/constants'
 
+/** The labelled main text box, capped at the input limit. */
 export function MessyTextBox({ form, placeholder }: { form: AnalysisFormState; placeholder: string | undefined }) {
   const textId = useId()
   return (

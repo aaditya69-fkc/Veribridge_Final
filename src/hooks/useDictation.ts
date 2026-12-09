@@ -38,6 +38,7 @@ export const DICTATION_LANGUAGES = [
   { code: 'hi-IN', label: 'Hindi' },
 ] as const
 
+/** Browser speech recognition for the text box: support detection, language choice and a listening toggle. */
 export function useDictation(onTranscript: (phrase: string) => void) {
   // Server render says unsupported; the browser snapshot decides after hydration, without setState in an effect.
   const supported = useSyncExternalStore(

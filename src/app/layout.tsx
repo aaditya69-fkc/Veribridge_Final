@@ -35,6 +35,7 @@ const FOOTER_NOTE =
   `VeriBridge is a decision aid, not a doctor or emergency service. In danger, call ${EMERGENCY_NUMBERS.UNIFIED} ` +
   'first. Inputs are not stored.'
 
+/** The page shell: language, skip link, landmarks and the footer note. */
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">

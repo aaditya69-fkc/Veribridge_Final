@@ -17,11 +17,13 @@ interface FlaggedInteraction {
   interaction: Interaction
 }
 
+/** The interactions between the extracted medicines, each with the evidence id its action will cite. */
 export function flaggedInteractions(extract: ClinicalExtract): FlaggedInteraction[] {
   const names = extract.medications.map((medication) => medication.name)
   return findInteractions(names).map((interaction, index) => ({ evidenceId: `ddi-${index + 1}`, interaction }))
 }
 
+/** True for medicine-interaction evidence. */
 export const isInteraction = (item: Evidence): boolean => item.kind === 'interaction'
 
 function interactionEvidence({ evidenceId, interaction }: FlaggedInteraction): Evidence {

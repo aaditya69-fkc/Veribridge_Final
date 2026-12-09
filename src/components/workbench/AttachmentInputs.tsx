@@ -24,6 +24,7 @@ const VOICE_FIELD = {
   accept: 'audio/ogg,audio/opus,audio/mpeg,audio/mp3,audio/wav,audio/aac,audio/flac,.opus,.ogg',
 } as const
 
+/** The photo and voice-note inputs, each with its format help and its own error. */
 export function AttachmentInputs({ form }: { form: AnalysisFormState }) {
   return (
     <fieldset>

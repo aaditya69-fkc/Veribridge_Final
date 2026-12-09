@@ -10,6 +10,7 @@ import { AiUnavailableError, type ExtractionRequest, type Extractor } from './ai
 import { modelChain, withModelFallback } from './modelFallback'
 import { EXTRACTION_RULES, fenceUserInput } from './promptSanitizing'
 
+/** A Gemini client from the server environment; throws AiUnavailableError when no key is set. */
 export function requireClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY
   if (!apiKey) throw new AiUnavailableError('GEMINI_API_KEY is not configured')

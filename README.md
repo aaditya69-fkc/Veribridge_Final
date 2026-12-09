@@ -320,7 +320,7 @@ No scores are assigned here. Each row names the standard the project holds itsel
 
 | Category | Standard held | Document | Measured evidence | Check with |
 |---|---|---|---|---|
-| Code quality | Strict TypeScript, size and complexity limits, no `any` or assertions, layer rules enforced | [CODE_QUALITY.md](CODE_QUALITY.md) | 0 lint warnings; median source file 43 lines, longest 190 | `npm run lint` |
+| Code quality | Strict TypeScript, size and complexity limits, no `any` or assertions, layer rules enforced | [CODE_QUALITY.md](CODE_QUALITY.md) | 0 lint warnings, 0 suppressions; median source file 44 lines, longest 142 | `npm run lint` |
 | Security | Layered defences, nonce CSP, validated input and output, no secrets in git | [SECURITY.md](SECURITY.md) | 0 `'unsafe-*'` sources in the page CSP | `npm audit --audit-level=high` |
 | Efficiency | One parallel pair of model calls, content-hash cache, enforced bundle budget | [EFFICIENCY.md](EFFICIENCY.md) | 208.7 KB gzip first-load JavaScript (budget 220 KB) | `npm run smoke:build` |
 | Testing | Every schema, route and rule tested; coverage held at 100% | [TESTING.md](TESTING.md) | 268 unit and 66 browser tests, 100% coverage of `src` | `npm run test:coverage` |

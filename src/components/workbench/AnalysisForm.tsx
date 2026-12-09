@@ -9,6 +9,7 @@ import type { AdapterOption } from './AdapterPicker'
 import { BridgeForm } from './BridgeForm'
 import { ExampleButtons } from './ExampleButtons'
 
+/** Connects the form state and the analyze request to the form and the result region. */
 export function AnalysisForm({ adapters }: { adapters: readonly AdapterOption[] }) {
   const form = useAnalysisForm(adapters[0]?.id ?? 'clinical')
   const { state, submit } = useAnalyzeRequest()

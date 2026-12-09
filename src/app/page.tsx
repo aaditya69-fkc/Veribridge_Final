@@ -9,6 +9,7 @@ import { WaveformStrip } from '@/components/layout/WaveformStrip'
 import { AnalysisForm } from '@/components/workbench/AnalysisForm'
 import { listAdapters } from '@/lib/core/adapterRegistry'
 
+/** The single page: rendered per request so every response carries a fresh CSP nonce. */
 export default async function HomePage() {
   // Rendered per request so each view carries its own CSP nonce (src/proxy.ts); a static page could not.
   await connection()

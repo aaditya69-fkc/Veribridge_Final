@@ -65,6 +65,7 @@ const GOOD_SAMARITAN: Action = {
   evidenceIds: [],
 }
 
+/** Deterministic emergency rules for civic reports; runs before any AI. */
 export function civicFloor(text: string): FloorResult {
   const matched = CIVIC_RULES.filter((rule) => rule.pattern.test(text))
   if (matched.length === 0) return { emergency: false, reasons: [], actions: [] }

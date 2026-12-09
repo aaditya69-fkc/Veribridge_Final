@@ -30,7 +30,6 @@ function TextArtifact({ title, content }: { title: string; content: string }) {
   return (
     <div>
       <h4>{title}</h4>
-      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- axe: scroll area must be focusable */}
       <pre tabIndex={0} aria-label={title}>
         {content}
       </pre>
@@ -38,6 +37,7 @@ function TextArtifact({ title, content }: { title: string; content: string }) {
   )
 }
 
+/** Shows the released drafts: the signed QR, then each text draft. Renders nothing when all were withheld. */
 export function ArtifactView({ artifacts }: { artifacts: Artifacts }) {
   const qr = artifacts.qrSvg
   const present = TEXT_ARTIFACTS.flatMap((artifact) => {

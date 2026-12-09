@@ -48,6 +48,7 @@ export class LruCache<T> {
   }
 }
 
+/** SHA-256 over length-prefixed parts, so different splits of the same characters never collide. */
 export function contentHash(...parts: readonly string[]): string {
   const hash = createHash('sha256')
   for (const part of parts) hash.update(`${part.length}:${part}`)

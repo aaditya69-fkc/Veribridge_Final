@@ -17,6 +17,7 @@ interface AdapterPickerProps {
   onSelect: (id: AdapterId) => void
 }
 
+/** Radio group that chooses the adapter; a native fieldset so arrow keys and the legend work. */
 export function AdapterPicker({ adapters, selected, onSelect }: AdapterPickerProps) {
   const helpId = useId()
   const current = adapters.find((option) => option.id === selected)

@@ -71,6 +71,7 @@ function headline(interactionCount: number): string {
   return `${interactionCount} medicine interaction(s) need a professional check.`
 }
 
+/** Turns verified clinical facts into ranked actions and, when released, the signed FHIR packet and its QR. */
 export async function buildClinicalPlan(input: PlanInput<ClinicalExtract>): Promise<PlanDraft> {
   const actions = clinicalActions(input.extract, input.evidence)
   const artifacts = await handoffArtifacts(input.extract, input.evidence, input.now)

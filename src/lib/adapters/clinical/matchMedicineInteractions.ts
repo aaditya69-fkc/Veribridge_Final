@@ -2,6 +2,7 @@
 
 import { BRAND_ALIASES, type Interaction, INTERACTIONS } from '@/lib/data/drugInteractions'
 
+/** Reduces a medicine name to the lookup key used by the brand and interaction tables. */
 export function normaliseDrug(name: string): string {
   // The first word only: "Ecosprin 75 mg" and "ecosprin-75" both become "ecosprin".
   const key = name

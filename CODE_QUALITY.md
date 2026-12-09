@@ -23,7 +23,8 @@ src/
    ├─ contentCache.ts, logger.ts LRU cache and its hash key; server logging
    ├─ core/                      the domain pipeline (no UI, no network of its own)
    │  ├─ bridgeService.ts        entry: runs the pipeline with live providers
-   │  ├─ analysisPipeline.ts     intake, model calls, floor, gates, verify, plan, ledger
+   │  ├─ analysisPipeline.ts     runs the stages in order: intake, model calls, floor, gates, verify, plan
+   │  ├─ pipelineStages.ts       the pure stages and the one place the ledger is chained
    │  ├─ adapterContract.ts, adapterRegistry.ts     what an adapter is; the list of adapters
    │  ├─ bridgeSchemas.ts        Zod schemas and types shared by API, pipeline and UI
    │  └─ circuitBreaker, emergencyFloor, hashChainedLedger, parallelModelCalls, signedPacket, mediaValidation, unverifiedEvidence
@@ -32,7 +33,7 @@ src/
    ├─ adapters/civic/            civicAdapter (entry), Rules, ExtractSchema, verifyCivicReport, buildCivicPlan,
    │                             factCheckLookup, earthquakeFeedCheck, weatherThresholdCheck, dispatchDrafts
    ├─ ai/                        Gemini extraction and decisions, model fallback, sanitizing, public-data lookup, provider interfaces
-   ├─ data/                      reference tables, no logic
+   ├─ data/                      reference tables and HL7 identifiers, no logic
    ├─ http/                      secureRoute, rateLimit, contentSecurityPolicy
    └─ client/                    readAttachmentFile
 ```
@@ -137,17 +138,18 @@ Route (app)
 
 | Measure | Value | How |
 |---|---|---|
-| Source files in `src` | 81 files, 4,345 lines; median 43 lines, longest 190 (`src/lib/core/analysisPipeline.ts`) | `git ls-files 'src/*.ts' 'src/*.tsx'`, `wc -l` |
+| Source files in `src` | 83 files, 4,401 lines; median 44 lines, longest 142 (`src/lib/constants.ts`) | `git ls-files 'src/*.ts' 'src/*.tsx'`, `wc -l` |
 | Longest function in `src` | 24 lines (`AdapterPicker`) | ESLint `max-lines-per-function` with `max: 1` |
 | `any`, type assertions, non-null `!` | 0 each in `src`, `tests`, `e2e`, `tools` | TypeScript parser walk |
 | Duplicated blocks of 6 lines or more | 0 | `npx jscpd@5.4.3 src tests e2e tools --min-lines 6` |
-| `eslint-disable` comments | 2, each with its reason | `git grep eslint-disable` |
+| `eslint-disable` and `@ts-ignore` comments | 0. Two rule options in `eslint.config.mjs` carry the exceptions, each with its reason: a scrollable `<pre>` takes focus, and HL7 identifiers start with `http://` | `git grep -E "eslint-disable\|@ts-ignore" src` prints nothing |
+| Exported functions, classes and components with a doc comment | 114 of 114 | header-line check on every `export` in `src` |
 
 ## Conventions
 
 - **File names** in `src`: camelCase modules named for what they do (`circuitBreaker.ts`), PascalCase components, `use…` hooks; the only exceptions are the names Next.js requires (`route.ts`, `page.tsx`, `layout.tsx`, `manifest.ts`, `proxy.ts`). There are no index files.
 - **One component per file:** every `.tsx` file exports exactly one component, named like the file. Small private sub-components stay beside their parent.
-- **Header comment:** all 81 source files open with one line saying what the file is for (below `'use client'` where there is one).
+- **Header comment:** all 83 source files open with one line saying what the file is for (below `'use client'` where there is one).
 - **Imports:** `@/` across folders, `./` within one (enforced).
 - **Numbers:** named constants in `src/lib/constants.ts` or `src/lib/data` (`no-magic-numbers`).
 - **Failures as discriminated unions:** `AttachmentResult` in `readAttachmentFile.ts` (`ok: true` or `ok: false`), `BridgeState` in `useAnalyzeRequest.ts` (a `phase` field), and `Plan['status']`.

@@ -5,6 +5,7 @@ import type { AnalysisFormState } from '@/hooks/useAnalysisForm'
 import { CoordinateFields } from './CoordinateFields'
 import { LocationButton } from './LocationButton'
 
+/** Latitude and longitude fields with the "Use my location" button. */
 export function LocationInputs({ form }: { form: AnalysisFormState }) {
   return (
     <>

@@ -22,6 +22,7 @@ interface DailyWeather {
   maxTempC: number
 }
 
+/** The Open-Meteo daily forecast URL for a point. */
 export function weatherUrl(lat: number, lon: number): string {
   const params = new URLSearchParams({
     latitude: lat.toFixed(COORDINATE_DECIMALS.LOOKUP),
@@ -34,6 +35,7 @@ export function weatherUrl(lat: number, lon: number): string {
   return `${FORECAST_URL}?${params.toString()}`
 }
 
+/** Validates Open-Meteo's daily reply; undefined when it is unreadable. */
 export function parseDailyWeather(raw: unknown): DailyWeather | undefined {
   const parsed = DailySchema.safeParse(raw)
   if (!parsed.success) return undefined
@@ -97,6 +99,7 @@ export function heatEvidence(weather: DailyWeather): Evidence {
 const uncorroborated = (title: string): Evidence =>
   unverifiedEvidence({ id: 'weather', kind: 'weather', source: SOURCE }, title, 'Could not corroborate the report.')
 
+/** Checks a flood or heat report against IMD thresholds; a failed lookup is reported as uncorroborated. */
 export async function checkWeather(
   fetchJson: JsonFetcher,
   kind: 'flood' | 'heat',

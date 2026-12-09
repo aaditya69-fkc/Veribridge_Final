@@ -21,6 +21,7 @@ const FeedSchema = z.object({
   ),
 })
 
+/** Great-circle distance between two points (haversine formula). */
 export function distanceKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const toRad = (degrees: number): number => degrees * RADIANS_PER_DEGREE
   const a =
@@ -60,6 +61,7 @@ function quakeEvidence(nearby: readonly Feature[]): Evidence {
   }
 }
 
+/** Reads the USGS feed and reports the quakes near the given point, or an unreadable-feed result. */
 export function evidenceFromFeed(raw: unknown, lat: number, lon: number): Evidence {
   const parsed = FeedSchema.safeParse(raw)
   if (!parsed.success) {
@@ -73,6 +75,7 @@ export function evidenceFromFeed(raw: unknown, lat: number, lon: number): Eviden
   return quakeEvidence(nearbyEvents(parsed.data.features, lat, lon))
 }
 
+/** Fetches the USGS feed; a failed lookup becomes unverified evidence, never an error. */
 export async function earthquakeCheckFor(fetchJson: JsonFetcher, lat: number, lon: number): Promise<Evidence> {
   try {
     return evidenceFromFeed(await fetchJson(FEED_URL), lat, lon)

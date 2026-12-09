@@ -37,6 +37,7 @@ interface BridgeFormProps {
   onSubmit: () => void
 }
 
+/** The input form: adapter, text, attachments and location, marked busy while a request runs. */
 export function BridgeForm({ adapters, form, busy, onSubmit }: BridgeFormProps) {
   const headingId = useId()
   function handleSubmit(event: FormEvent): void {

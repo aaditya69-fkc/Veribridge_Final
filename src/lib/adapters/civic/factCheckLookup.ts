@@ -30,6 +30,7 @@ const ResponseSchema = z.object({
     .optional(),
 })
 
+/** The Google Fact Check Tools search URL for one claim. */
 export function factCheckUrl(claim: string, apiKey: string): string {
   const params = new URLSearchParams({
     query: claim,
@@ -89,6 +90,7 @@ async function checkClaim(fetchJson: JsonFetcher, claim: string, index: number, 
   }
 }
 
+/** Looks up each claim (up to the configured limit); without a key every claim stays unverified. */
 export async function checkClaims(
   fetchJson: JsonFetcher,
   claims: readonly string[],

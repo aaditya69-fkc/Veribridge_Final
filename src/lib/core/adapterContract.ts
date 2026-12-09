@@ -73,6 +73,7 @@ export interface AdapterManifest {
   ): TResult
 }
 
+/** Wraps a typed adapter so the registry can hold adapters with different extraction types. */
 export function defineAdapter<TExtract extends Extraction>(definition: AdapterDefinition<TExtract>): AdapterManifest {
   return {
     id: definition.id,

@@ -25,6 +25,7 @@ const interpolate = (low: Point, high: Point, concentration: number): number =>
       ((high.index - low.index) * (concentration - low.concentration)) / (high.concentration - low.concentration),
   )
 
+/** One pollutant's CPCB sub-index, interpolated linearly inside its band and capped at the top of the scale. */
 export function subIndex(pollutant: Pollutant, concentration: number): number {
   let low: Point = { concentration: 0, index: 0 }
   for (const band of CPCB_BANDS) {
@@ -35,6 +36,7 @@ export function subIndex(pollutant: Pollutant, concentration: number): number {
   return CPCB_MAX_INDEX
 }
 
+/** The CPCB category name for an index value. */
 export function categoryFor(index: number): AqiCategory {
   return CPCB_BANDS.find((band) => index <= band.index)?.category ?? CPCB_TOP_CATEGORY
 }
@@ -73,6 +75,7 @@ const HourlySchema = z.object({
 
 const AIR_QUALITY_URL = 'https://air-quality-api.open-meteo.com/v1/air-quality'
 
+/** The Open-Meteo air-quality URL for a point. */
 export function airQualityUrl(lat: number, lon: number): string {
   const params = new URLSearchParams({
     latitude: lat.toFixed(COORDINATE_DECIMALS.LOOKUP),
@@ -104,6 +107,7 @@ export function parseAirQuality(raw: unknown): Concentrations | undefined {
   return present.length > 0 ? Object.fromEntries(present) : undefined
 }
 
+/** Fetches pollutant levels and computes the CPCB index; undefined when the reply is unreadable. */
 export async function fetchAqi(fetchJson: JsonFetcher, lat: number, lon: number): Promise<AqiResult | undefined> {
   const concentrations = parseAirQuality(await fetchJson(airQualityUrl(lat, lon)))
   return concentrations ? computeAqi(concentrations) : undefined
