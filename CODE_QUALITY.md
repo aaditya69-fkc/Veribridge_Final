@@ -70,7 +70,7 @@ isolatedModules              true      allowJs                      false
 
 ## Real output
 
-From a clean clone of commit `9e0b7ae`, the last commit before this document, on 9 December 2026. The outputs are copied exactly, and every command exited 0. The repository has no `npm run knip`; knip is `npm run check:unused`, which then runs `tools/check-css.mts`.
+From a clean clone of commit `b22216c` on 9 December 2026, copied exactly from [test-results.txt](test-results.txt), where every command exited 0. The repository has no `npm run knip`; knip is `npm run check:unused`, which then runs `tools/check-css.mts`.
 
 ```text
 $ npm run lint
@@ -106,15 +106,15 @@ $ npm run build
 ✓ Running next.config.mjs took 7ms
 
   Creating an optimized production build ...
-✓ Compiled successfully in 1011ms
+✓ Compiled successfully in 1091ms
   Running TypeScript ...
-  Finished TypeScript in 1558ms ...
+  Finished TypeScript in 1567ms ...
   Collecting page data using 9 workers ...
   Generating static pages using 9 workers (0/9) ...
   Generating static pages using 9 workers (2/9) 
   Generating static pages using 9 workers (4/9) 
   Generating static pages using 9 workers (6/9) 
-✓ Generating static pages using 9 workers (9/9) in 117ms
+✓ Generating static pages using 9 workers (9/9) in 120ms
   Finalizing page optimization ...
 
 Route (app)
