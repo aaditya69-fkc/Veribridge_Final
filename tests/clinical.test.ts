@@ -1,18 +1,17 @@
 import { describe, expect, it } from 'vitest'
 
-import { buildBundle, BundleSchema } from '@/lib/adapters/clinical/plan'
-import { clinicalFloor, EMERGENCY_RULES } from '@/lib/adapters/clinical/rules'
 import {
   airQualityUrl,
   categoryFor,
   computeAqi,
   fetchAqi,
-  findInteractions,
-  normaliseDrug,
   parseAirQuality,
   subIndex,
-} from '@/lib/adapters/clinical/verify'
-import { createPacket, keyId, packetQrSvg, publicKeyB64, verifyPacket } from '@/lib/core/packet'
+} from '@/lib/adapters/clinical/airQualityIndex'
+import { clinicalFloor, EMERGENCY_RULES } from '@/lib/adapters/clinical/clinicalRules'
+import { buildBundle, BundleSchema } from '@/lib/adapters/clinical/fhirBundle'
+import { findInteractions, normaliseDrug } from '@/lib/adapters/clinical/matchMedicineInteractions'
+import { createPacket, keyId, packetQrSvg, publicKeyB64, verifyPacket } from '@/lib/core/signedPacket'
 
 import { CLINICAL_EXTRACT, NOW } from './test-doubles'
 

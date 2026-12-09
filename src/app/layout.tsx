@@ -1,4 +1,5 @@
 // Page shell: metadata, viewport, skip link, header, main landmark and the safety footer.
+
 import '@/styles/tokens.css'
 import '@/styles/base.css'
 import '@/styles/cards.css'
@@ -10,7 +11,7 @@ import '@/styles/responsive.css'
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 
-import { SiteHeader } from '@/components/SiteHeader'
+import { SiteHeader } from '@/components/layout/SiteHeader'
 import { BRAND_COLORS, EMERGENCY_NUMBERS } from '@/lib/constants'
 
 export const metadata: Metadata = {

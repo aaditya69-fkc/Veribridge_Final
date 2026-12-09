@@ -8,13 +8,12 @@
 | `npm run test:coverage` | Same, with V8 coverage |
 | `npm run test:e2e` | Playwright against a production build on port 3100, whose Gemini calls go to a local mock (`e2e/mock-gemini.mjs`) so runs are offline and repeatable (`PW_CHANNEL=chrome` uses installed Chrome if Playwright's browser cannot be downloaded) |
 | `npm run smoke:build` | `tools/smoke-build.mts`: starts the existing production build on port 3300, checks home, health, adapters, security headers, 400, 415 and the emergency floor with AI unconfigured, and fails if the home page's first-load JS passes 220 KB or its CSS 5 KB (gzip) |
-| `npm run check:exports` | `tools/check-exports.mts`: fails on an export in `src/lib`, `src/hooks` or `src/components` that no other file uses |
 | `npm run check:unused` | knip, then `tools/check-css.mts`: fails on unused files, exports, dependencies or CSS classes |
 | `npm run check:links` | `tools/check-links.mts`: fails on a relative Markdown link whose file or heading does not exist, or a web link that is not https |
 | `npm run format:check` | Prettier: fails if any code file is not formatted |
 | `npm run smoke:live` | `tools/smoke-live.mts`: real calls through the app's own extractor and decider with text, the photo and optionally the voice note in `samples/` (needs `GEMINI_API_KEY` in `.env.local`); not part of CI |
 
-CI (`.github/workflows/ci.yml`) runs lint, the format check, typecheck, the export, unused-code and link checks, the unit tests with the 100% coverage thresholds, build, the build smoke test with its budget, E2E and `npm audit --audit-level=high` on every push to `main` and every pull request. The scripts in `tools/` are typed `.mts` files run directly by Node 22.18 or later, and are typechecked and linted with the app.
+CI (`.github/workflows/ci.yml`) runs lint, the format check, typecheck, the unused-code (knip and CSS) and link checks, the unit tests with the 100% coverage thresholds, build, the build smoke test with its budget, E2E and `npm audit --audit-level=high` on every push to `main` and every pull request. The scripts in `tools/` are typed `.mts` files run directly by Node 22.18 or later, and are typechecked and linted with the app.
 
 ## Suite map: 268 Vitest tests in 18 files, plus 66 Playwright tests in 4 files
 
@@ -47,19 +46,34 @@ Every test calls real code or renders a real component; model calls and network 
 
 ## Coverage (V8, every `.ts` and `.tsx` file in `src`)
 
-Statements 100% (957/957), branches 100% (451/451), functions 100% (320/320), lines 100% (829/829), over 69 files. `vitest.config.mts` sets all four thresholds to 100%, so a change that leaves code untested fails `npm run test:coverage` and CI. Real output: [test-results.txt](test-results.txt).
+Statements 100% (959/959), branches 100% (451/451), functions 100% (320/320), lines 100% (831/831), over 80 files. `vitest.config.mts` sets all four thresholds to 100%, so a change that leaves code untested fails `npm run test:coverage` and CI. Real output: [test-results.txt](test-results.txt).
 
 ## Live deployment checks
 
-Vercel production, https://veribridge-tau.vercel.app, commit `cb6cf22`, 8 December 2026, using the synthetic files in `samples/`.
+Recorded by hand as text from real runs; the raw replies are not kept in the repository. Vercel production, https://veribridge-tau.vercel.app, with the Gemini and Fact Check keys set in the host's environment settings, using the synthetic files in `samples/`.
 
-- One input of each of the six types through the API: all HTTP 200 with three gate answers, saved in [smoke-output/live-deployment-final.json](smoke-output/live-deployment-final.json). Replies took 0.6 to 1.4 s for inputs already cached by the browser check, 4.7 s for the flood report, and 25 to 33 s for the news forward and the medical history.
-- A published fact-check is found and flagged: [smoke-output/live-deployment-factcheck.json](smoke-output/live-deployment-factcheck.json).
-- Every visible feature driven in a real browser (installed Chrome), 10 of 10 checks passed, saved in [smoke-output/live-deployment-features.json](smoke-output/live-deployment-features.json).
+**8 December 2026, commit `cb6cf22`**
+
+- Security headers checked with `curl`: the page's nonce CSP with no `'unsafe-*'` source, COOP, CORP and HSTS.
+- One input of each of the six types through the API, every reply HTTP 200 with three gate answers. The browser check had just run the voice note, traffic and photo inputs, so those three came from the cache.
+
+| Input | Status | Time | Drafts released |
+|---|---|---|---|
+| Voice note | `emergency` | 1,419 ms (cached) | signed packet and QR |
+| Traffic accident | `emergency` | 1,011 ms (cached) | CAP 1.2 |
+| Flood report | `act` | 4,746 ms | CAP 1.2 |
+| News forward | `review` | 25,446 ms | none (withheld) |
+| Photo | `act` | 635 ms (cached) | signed packet and QR |
+| Messy medical history | `review` | 33,312 ms | none (withheld) |
+
+- A published fact-check is found and flagged: "Drinking hot water cures COVID-19, share with everyone" came back `review` with "Do not forward this message", evidence "Fact-checked as false or misleading", rated "False".
+- Every visible feature driven in a real browser (installed Chrome): 10 of 10 checks passed. Home page with zero axe violations (WCAG 2.2 AA and best-practice) and zero CSP issues; the four example buttons; the traffic example to an emergency with focus on the result and the rule in the ledger; a photo alone (alt text, both medicines read, interaction warning, signed QR); a voice note alone (emergency from the transcript); "Use my location" allowed and refused; the skip link and the dictation button; a signed packet from a live plan verifying and a tampered copy failing; and 400, 415 and disguised-file rejections.
+
+The news forward and the messy medical history were slow here (25 and 33 seconds); repeat them before relying on those timings.
 
 The two runs below are from an earlier deployment of the same application code.
 
-**Per-call numbers, 7 December 2026, commit `de9f700`** (a fresh deployment, so nothing cached; no fallback needed), saved with the app's `ai_call` log lines in [smoke-output/live-deployment.json](smoke-output/live-deployment.json):
+**Per-call numbers, 7 December 2026, commit `de9f700`** (a fresh deployment, nothing cached, no fallback needed), from the app's `ai_call` log lines:
 
 | Case | HTTP, status | Total | Extraction (`gemini-3.5-flash-lite`) | Gates (`gemini-decision-1`) |
 |---|---|---|---|---|
@@ -68,9 +82,11 @@ The two runs below are from an earlier deployment of the same application code.
 | Photo only | 200, `act` | 5,888 ms | 5,266 ms, 1,412 tokens | 409 ms, 1,445 tokens |
 | Voice only | 200, `emergency` | 5,888 ms | 4,015 ms, 422 tokens | 321 ms, 574 tokens |
 
-**Google overload, 7 December 2026, commit `1c40c47`**, saved in [smoke-output/live-deployment-overload.json](smoke-output/live-deployment-overload.json): Google answered HTTP 503 for both extraction models. The traffic accident still returned `emergency` with "Call 112 now" from the deterministic rules; the other inputs returned `degraded` with "If anyone is in danger, call 112", and no error text reached the client.
+**Google overload, 7 December 2026, commit `1c40c47`:** Google answered HTTP 503 for both extraction models. The traffic accident still returned `emergency` with "Call 112 now" from the deterministic rules; the other inputs returned `degraded` with "If anyone is in danger, call 112", and no error text reached the client.
 
-`npm run smoke:live` needs a real key in `.env.local` and has not been run on the development machine.
+**Lighthouse 12.6.1** on the production build, run locally on 8 December 2026: the scores are in [EFFICIENCY.md](EFFICIENCY.md#client).
+
+`npm run smoke:live` needs a real key in `.env.local` and has not been run on the development machine, which holds only the placeholder.
 
 ## What is NOT covered
 

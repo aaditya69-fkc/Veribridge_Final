@@ -1,6 +1,8 @@
+// Gives every page view its own Content Security Policy nonce.
+
 import { type NextRequest, NextResponse } from 'next/server'
 
-import { newNonce, pageContentSecurityPolicy } from './lib/http/csp'
+import { newNonce, pageContentSecurityPolicy } from './lib/http/contentSecurityPolicy'
 
 /**
  * Gives every page view its own CSP nonce. Next.js reads the policy from the forwarded request headers and puts the

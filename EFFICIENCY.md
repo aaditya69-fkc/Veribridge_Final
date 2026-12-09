@@ -2,7 +2,7 @@
 
 ## AI calls per submission
 
-- A new input makes **two calls in parallel**: one multimodal Gemini extraction (text, photo and voice note together) and one Decisions request that answers every gate (`src/lib/core/models.ts`).
+- A new input makes **two calls in parallel**: one multimodal Gemini extraction (text, photo and voice note together) and one Decisions request that answers every gate (`src/lib/core/parallelModelCalls.ts`).
 - An identical repeat makes **no model call** (`tests/pipeline.test.ts`, "calls each model once for repeated identical input").
 - The deterministic emergency rules use no model call.
 
@@ -10,14 +10,14 @@
 
 | Property | Value |
 |---|---|
-| Kind | Two in-memory LRU caches (extraction, gates), per server instance (`src/lib/cache.ts`) |
+| Kind | Two in-memory LRU caches (extraction, gates), per server instance (`src/lib/contentCache.ts`) |
 | Size and time to live | 100 entries each, 1 hour (`LIMITS` in `src/lib/constants.ts`) |
 | Key | sha256 of call kind, adapter, text and a hash of each attachment |
 | Stored | Validated results only; failures are never cached |
 
 ## Retries and timeouts
 
-- Extraction (`src/lib/ai/fallback.ts`): on HTTP 408, 429, 500, 502, 503, 504, a timeout or a network error, one retry after 500 ms, then the second model; at most four attempts. 15 s per attempt, 45 s overall.
+- Extraction (`src/lib/ai/modelFallback.ts`): on HTTP 408, 429, 500, 502, 503, 504, a timeout or a network error, one retry after 500 ms, then the second model; at most four attempts. 15 s per attempt, 45 s overall.
 - Gates: 15 s timeout, at most one SDK retry.
 - Public-data lookups: only when the input provides what they need, 6 s timeout, at most three claims. No database, no polling.
 
@@ -27,11 +27,11 @@ First-load figures come from the production build (`npm run smoke:build`, which 
 
 | Measure | Value |
 |---|---|
-| First-load JavaScript | **208.6 KB gzip** (budget 220 KB), React and the Next.js runtime included |
-| CSS | 3.8 KB gzip (budget 5 KB) |
-| Lazy-loaded | The result view (`PlanView`, with QR and ledger) through `next/dynamic` in `src/components/ResultRegion.tsx` |
+| First-load JavaScript | **208.7 KB gzip** (budget 220 KB), React and the Next.js runtime included |
+| CSS | 3.5 KB gzip (budget 5 KB) |
+| Lazy-loaded | The result view (`PlanView`, with QR and ledger) through `next/dynamic` in `src/components/results/ResultRegion.tsx` |
 
-Lighthouse 12.6.1 on the production build, run locally ([summary](smoke-output/lighthouse-summary.json)):
+Lighthouse 12.6.1 on the production build, run locally on 8 December 2026:
 
 | Preset | Performance | Accessibility | Best practices | SEO | Largest contentful paint |
 |---|---|---|---|---|---|
@@ -40,7 +40,7 @@ Lighthouse 12.6.1 on the production build, run locally ([summary](smoke-output/l
 
 ## Live latency and tokens
 
-An earlier deployment of the same code, nothing cached, 7 December 2026 ([saved output](smoke-output/live-deployment.json)). Extraction: `gemini-3.5-flash-lite`; gates: `gemini-decision-1`.
+An earlier deployment of the same code, nothing cached, 7 December 2026 (also in [TESTING.md](TESTING.md#live-deployment-checks)). Extraction: `gemini-3.5-flash-lite`; gates: `gemini-decision-1`.
 
 | Input | Extraction | Gates | Whole request |
 |---|---|---|---|

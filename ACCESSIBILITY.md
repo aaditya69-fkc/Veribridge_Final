@@ -6,7 +6,7 @@ Target: **WCAG 2.2 AA**. No AAA claim is made, and no manual screen-reader resul
 
 | Criterion | How it is met | File | Test |
 |---|---|---|---|
-| 1.1.1 Non-text content | The attached photo has alt text ("Attached: name"); a voice note is named on screen; the QR code has an accessible name and its packet is also given as focusable text; decorative graphics (starburst, waveform, loading dots) are `aria-hidden`. Every voice or photo input has a text alternative: everything can be typed, and dictation falls back to a text hint where the browser has no speech API | `AttachmentField.tsx`, `ArtifactView.tsx`, `Starburst.tsx`, `WaveCard.tsx`, `VoiceDictation.tsx` | `tests/ui.test.tsx`, `tests/home.test.tsx`, `tests/components.test.tsx` |
+| 1.1.1 Non-text content | The attached photo has alt text ("Attached: name"); a voice note is named on screen; the QR code has an accessible name and its packet is also given as focusable text; decorative graphics (starburst, waveform, loading dots) are `aria-hidden`. Every voice or photo input has a text alternative: everything can be typed, and dictation falls back to a text hint where the browser has no speech API | `AttachmentField.tsx`, `ArtifactView.tsx`, `Starburst.tsx`, `WaveformStrip.tsx`, `VoiceDictation.tsx` | `tests/ui.test.tsx`, `tests/home.test.tsx`, `tests/components.test.tsx` |
 | 1.3.1 Info and relationships | Landmarks (header, nav, main, footer), one `h1`, ordered headings, radios in a `fieldset` with a `legend`, help text linked with `aria-describedby` | `layout.tsx`, `page.tsx`, `AdapterPicker.tsx`, `AttachmentField.tsx` | `tests/shell.test.tsx` (landmark order), `tests/home.test.tsx`, axe |
 | 1.3.2 Meaningful sequence | Reading order equals tab order equals source order; no positive `tabindex` | all components | `e2e/a11y.spec.ts` ("Tab reaches every control once, in reading order") |
 | 1.4.1 Use of colour | Status is an icon plus text (Emergency, Ready, Needs human review, AI unavailable); every action and evidence item says "verified" or "not verified" in words | `PlanView.tsx` | `tests/ui.test.tsx` ("shows status as text, not colour alone") |
@@ -29,10 +29,10 @@ Target: **WCAG 2.2 AA**. No AAA claim is made, and no manual screen-reader resul
 | 2.5.8 Target size (minimum) | Every button, link and radio is at least 44 CSS px tall; 48 px on coarse pointers | `base.css`, `forms.css`, `responsive.css` | `e2e/responsive.spec.ts` |
 | 3.1.1 Language of page | `<html lang="en">`; the dictation language can be set to Hindi | `layout.tsx`, `VoiceDictation.tsx` | `tests/shell.test.tsx`, `tests/ui.test.tsx` |
 | 3.2.2 On input | Nothing changes context on input; location is requested only when "Use my location" is pressed | `LocationButton.tsx` | `tests/ui.test.tsx` |
-| 3.3.1 Error identification | Wrong type or over 4 MB is rejected before upload with a plain message in `role="alert"`, linked to the input, which gets `aria-invalid` | `AttachmentField.tsx`, `src/lib/client/files.ts` | `tests/ui.test.tsx`, `e2e/states.spec.ts` (error state) |
+| 3.3.1 Error identification | Wrong type or over 4 MB is rejected before upload with a plain message in `role="alert"`, linked to the input, which gets `aria-invalid` | `AttachmentField.tsx`, `src/lib/client/readAttachmentFile.ts` | `tests/ui.test.tsx`, `e2e/states.spec.ts` (error state) |
 | 3.3.2 Labels or instructions | Every input has a label and format help | components | `tests/ui.test.tsx` |
 | 4.1.2 Name, role, value | Native controls; the dictation toggle uses `aria-pressed` | `VoiceDictation.tsx` | `tests/ui.test.tsx` |
-| 4.1.3 Status messages | Loading in `role="status"` with `aria-live="polite"` and `aria-atomic`, the form sets `aria-busy`; errors in `role="alert"`; "Listening" and location results are announced | `ResultRegion.tsx`, `Workbench.tsx`, `VoiceDictation.tsx`, `LocationButton.tsx` | `tests/ui.test.tsx`, `e2e/states.spec.ts` (loading state) |
+| 4.1.3 Status messages | Loading in `role="status"` with `aria-live="polite"` and `aria-atomic`, the form sets `aria-busy`; errors in `role="alert"`; "Listening" and location results are announced | `ResultRegion.tsx`, `AnalysisForm.tsx`, `VoiceDictation.tsx`, `LocationButton.tsx` | `tests/ui.test.tsx`, `e2e/states.spec.ts` (loading state) |
 
 User settings beyond WCAG AA are honoured too: `prefers-contrast: more` gives cards a solid 3 px border instead of a shadow, and forced colours keep every control's border (`responsive.css`, tested in `e2e/a11y.spec.ts`).
 
@@ -41,7 +41,7 @@ User settings beyond WCAG AA are honoured too: `prefers-contrast: more` gives ca
 - **axe in a real browser** (`@axe-core/playwright` 4.14.1, tags `wcag2a`, `wcag2aa`, `wcag21aa`, `wcag22aa` and `best-practice`): the home page, and seven states (home, emergency, degraded, review, act, loading, error) at 320, 390, 820 and 1280 px, 28 tests in `e2e/states.spec.ts`; six viewports in `e2e/responsive.spec.ts`; emergency, degraded, photo and voice-note results in `e2e/app.spec.ts`. Zero violations.
 - **Checks axe cannot make** (`e2e/a11y.spec.ts`, 7 tests): tab order, focus-ring width and contrast, forced colours, more contrast, text spacing at two widths, and the keyboard flow at 400% zoom.
 - **vitest-axe** on the form and the result view, and component tests for names, descriptions, `aria-pressed`, `aria-invalid`, live regions, alerts and focus (`tests/ui.test.tsx`, `tests/home.test.tsx`, `tests/components.test.tsx`).
-- **Lighthouse accessibility 100** on mobile and desktop ([EFFICIENCY.md](EFFICIENCY.md#client), [smoke-output/lighthouse-summary.json](smoke-output/lighthouse-summary.json)).
+- **Lighthouse accessibility 100** on mobile and desktop ([EFFICIENCY.md](EFFICIENCY.md#client)).
 
 ## Manual checks
 

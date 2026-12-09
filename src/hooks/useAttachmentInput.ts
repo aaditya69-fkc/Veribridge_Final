@@ -1,7 +1,9 @@
 'use client'
+// File-input state: reads and checks the chosen file and keeps its error.
+
 import { useRef, useState } from 'react'
 
-import { type Attachment, readAttachment } from '@/lib/client/files'
+import { type Attachment, readAttachmentFile } from '@/lib/client/readAttachmentFile'
 import type { MediaKind } from '@/lib/constants'
 
 /** File-input state: reads and checks the chosen file, keeps a readable error, and can clear the input. */
@@ -12,7 +14,7 @@ export function useAttachmentInput(kind: MediaKind, onChange: (attachment: Attac
   async function onFile(event: { target: { files: FileList | null } }): Promise<void> {
     const file = event.target.files?.[0]
     if (!file) return
-    const reading = await readAttachment(file, kind)
+    const reading = await readAttachmentFile(file, kind)
     setError(reading.ok ? '' : reading.message)
     onChange(reading.ok ? reading.attachment : undefined)
   }

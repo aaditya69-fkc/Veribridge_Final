@@ -1,9 +1,11 @@
+// POST /api/packet/verify: checks a signed handoff packet against a public key.
+
 import 'server-only'
 
 import { NextResponse } from 'next/server'
 
-import { verifyHandoff } from '@/lib/core/service'
-import { VerifyRequestSchema } from '@/lib/core/types'
+import { VerifyRequestSchema } from '@/lib/core/bridgeSchemas'
+import { verifyHandoff } from '@/lib/core/bridgeService'
 import { secureRoute, validationError } from '@/lib/http/secureRoute'
 
 export const runtime = 'nodejs'

@@ -4,12 +4,13 @@ import { axe } from 'vitest-axe'
 
 import manifest from '@/app/manifest'
 import HomePage from '@/app/page'
-import { AboutCard } from '@/components/AboutCard'
-import { Hero } from '@/components/Hero'
-import { HowItWorks } from '@/components/HowItWorks'
-import { SiteHeader } from '@/components/SiteHeader'
-import { Starburst } from '@/components/Starburst'
-import { WaveCard } from '@/components/WaveCard'
+import { AboutCard } from '@/components/layout/AboutCard'
+import { Hero } from '@/components/layout/Hero'
+import { HowItWorks } from '@/components/layout/HowItWorks'
+import { SiteHeader } from '@/components/layout/SiteHeader'
+import { Starburst } from '@/components/layout/Starburst'
+import { WaveformStrip } from '@/components/layout/WaveformStrip'
+import { listAdapters } from '@/lib/core/adapterRegistry'
 
 // The page waits for a request before rendering (per-request CSP nonce); a unit test has no request to wait for.
 vi.mock('next/server', async (importOriginal) => ({
@@ -25,7 +26,7 @@ describe('home page composition', () => {
   })
 
   it('shows live counts from the adapter registry', () => {
-    render(<AboutCard />)
+    render(<AboutCard domainCount={listAdapters().length} />)
     const glance = screen.getByRole('list', { name: 'At a glance' })
     expect(within(glance).getByText('domains').previousElementSibling).toHaveTextContent('2')
     expect(within(glance).getByText('per file').previousElementSibling).toHaveTextContent('4 MB')
@@ -40,7 +41,7 @@ describe('home page composition', () => {
   it('hides purely decorative graphics from assistive technology', () => {
     const { container } = render(
       <>
-        <WaveCard />
+        <WaveformStrip />
         <Starburst className="x" />
       </>,
     )
